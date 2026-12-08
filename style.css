@@ -406,3 +406,58 @@ footer {
 .about-body h2 { font-size: 1.2rem; font-weight: 600; margin: 36px 0 12px; }
 .about-body ul { margin: 0 0 18px 22px; }
 .about-body li { margin-bottom: 6px; }
+
+/* CV */
+.cv { font-size: 0.95rem; }
+.cv-header { padding-top: 20px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+.cv-header h1 { font-size: 2rem; font-weight: 700; line-height: 1.2; margin-bottom: 6px; }
+.cv-role { font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 6px; }
+.cv-links { font-family: 'Source Sans 3', sans-serif; font-size: 0.88rem; color: var(--text-light); }
+.cv-download { margin-top: 14px; font-family: 'Source Sans 3', sans-serif; }
+.cv-download a { display: inline-block; padding: 8px 16px; border: 1px solid var(--accent); border-radius: 6px; font-weight: 600; }
+.cv-download a:hover { background: var(--accent-soft); text-decoration: none; }
+.cv section { margin-bottom: 26px; }
+.cv h2 { font-family: 'Source Sans 3', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.cv-item { display: grid; grid-template-columns: 150px 1fr; gap: 16px; margin-bottom: 14px; }
+.cv-when { font-family: 'Source Sans 3', sans-serif; font-size: 0.85rem; color: var(--text-light); padding-top: 2px; }
+.cv-what h3 { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.cv-org { font-family: 'Source Sans 3', sans-serif; font-size: 0.9rem; color: var(--text-secondary); }
+.cv ul { margin: 6px 0 0 20px; }
+.cv li { margin-bottom: 4px; }
+.cv-two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.cv-two h2 + ul, .cv-two h2 + p { margin-bottom: 18px; }
+.cv-note { font-family: 'Source Sans 3', sans-serif; font-size: 0.8rem; color: var(--text-light); border-top: 1px solid var(--border); padding-top: 12px; }
+@media (max-width: 700px) {
+    .cv-item { grid-template-columns: 1fr; gap: 2px; }
+    .cv-two { grid-template-columns: 1fr; gap: 0; }
+}
+@media print {
+    @page { size: A4; margin: 14mm 15mm; }
+    body { background: #fff; font-size: 9.6pt; line-height: 1.42; }
+    nav, .no-print { display: none !important; }
+    .container, .page-content { max-width: none; width: auto; margin: 0; padding: 0; min-height: 0; }
+    .cv { font-size: 9.6pt; }
+    .cv-header { padding-top: 0; margin-bottom: 12px; padding-bottom: 10px; }
+    .cv-header h1 { font-size: 20pt; }
+    .cv-role { font-size: 11pt; margin-bottom: 2px; }
+    .cv-links { font-size: 8.8pt; }
+    .cv section { margin-bottom: 11px; }
+    .cv h2 { font-size: 8.5pt; margin-bottom: 6px; }
+    .cv-item { grid-template-columns: 105px 1fr; gap: 10px; margin-bottom: 6px; break-inside: avoid; }
+    .cv-when { font-size: 8.8pt; }
+    .cv-what h3 { font-size: 10pt; }
+    .cv-org { font-size: 9pt; }
+    .cv ul { margin-top: 2px; }
+    .cv li { margin-bottom: 1px; }
+    .cv-two { gap: 20px; }
+    .cv-two h2 + ul, .cv-two h2 + p { margin-bottom: 8px; }
+    .cv-note { font-size: 8pt; padding-top: 6px; }
+    a { color: var(--text); }
+}
+
+/* Small phones: name on its own line above the menu */
+@media (max-width: 560px) {
+    .nav-inner { flex-direction: column; justify-content: center; height: auto; padding: 8px 16px 10px; gap: 2px; }
+    .nav-links { gap: 18px; }
+    .page-content { padding-top: 104px; }
+}
