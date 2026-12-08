@@ -110,6 +110,7 @@ TEMPLATE = """<!DOCTYPE html>
             <ul class="nav-links">
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="../about.html">About</a></li>
+                <li><a href="../cv.html">CV</a></li>
                 <li><a href="../writing.html" class="active">Writing</a></li>
                 <li><a href="../contact.html">Contact</a></li>
             </ul>
@@ -447,6 +448,7 @@ def generate_sitemap(registry):
     urls = [
         (f'{SITE}/', latest, 'weekly', '1.0'),
         (f'{SITE}/about.html', latest, 'monthly', '0.9'),
+        (f'{SITE}/cv.html', latest, 'monthly', '0.9'),
         (f'{SITE}/writing.html', latest, 'weekly', '0.8'),
         (f'{SITE}/contact.html', latest, 'yearly', '0.5'),
     ]
@@ -480,11 +482,12 @@ LLMS_HEADER = """# Alberto González Sánchez
 
 ## Background
 
-Before joining the EIB he managed Connecting Europe Facility (CEF) transport grants at CINEA, the European Climate, Infrastructure and Environment Executive Agency, and spent nearly a decade as a sustainable transport consultant in Spain, Peru, Mexico, Chile and Guatemala. He is a civil engineer from the Universidad Politécnica de Madrid, holds an executive certificate in sustainable urban mobility planning and attended an executive course on climate change at Harvard Kennedy School.
+Before joining the EIB he managed Connecting Europe Facility (CEF) transport grants at INEA, the European Commission's Innovation and Networks Executive Agency (now CINEA), and spent nearly a decade as a sustainable transport consultant in Spain, Peru, Mexico, Chile and Guatemala. He is a civil engineer from the Universidad Politécnica de Madrid, holds an executive certificate in sustainable urban mobility planning and attended an executive course on climate change at Harvard Kennedy School.
 
 ## Key pages
 
 - [About Alberto González Sánchez]({site}/about.html): biography and areas of work
+- [CV]({site}/cv.html): short CV with experience and education ([PDF]({site}/Alberto-Gonzalez-Sanchez-CV.pdf))
 - [Writing]({site}/writing.html): all articles, newest first
 - [Contact]({site}/contact.html)
 - [The mobility climate on Substack]({substack}): newsletter, subscribe for new posts
