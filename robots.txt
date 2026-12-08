@@ -1,3 +1,4 @@
+# Search engines and AI crawlers are welcome.
 User-agent: *
 Allow: /
 

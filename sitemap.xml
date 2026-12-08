@@ -2,20 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://alberto-gonzalez.eu/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-11-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://alberto-gonzalez.eu/about.html</loc>
+    <lastmod>2026-11-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://alberto-gonzalez.eu/writing.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-11-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://alberto-gonzalez.eu/contact.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-11-04</lastmod>
+    <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
@@ -25,7 +31,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://alberto-gonzalez.eu/posts/andalucía-probably-the-eus-largest-single-sump-planner.html</loc>
+    <loc>https://alberto-gonzalez.eu/posts/andalucia-probably-the-eus-largest-single-sump-planner.html</loc>
     <lastmod>2026-05-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -37,7 +43,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://alberto-gonzalez.eu/posts/three-lenses-to-read-the-new-european-strategies-on-shipping-shipbuilding-and-po.html</loc>
+    <loc>https://alberto-gonzalez.eu/posts/three-lenses-to-read-the-new-european-strategies-on-shipping-shipbuilding-and.html</loc>
     <lastmod>2026-03-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -49,19 +55,19 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://alberto-gonzalez.eu/posts/half-baked-ideas-i-increasing-the-density-of-existing-low-density-metropolitan-n.html</loc>
+    <loc>https://alberto-gonzalez.eu/posts/half-baked-ideas-i-increasing-the-density-of-existing-low-density-metropolitan.html</loc>
     <lastmod>2025-10-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://alberto-gonzalez.eu/posts/where-the-new-eib-advisory-assignment-in-spain-supporting-campo-de-gibraltars-br.html</loc>
+    <loc>https://alberto-gonzalez.eu/posts/where-the-new-eib-advisory-assignment-in-spain-supporting-campo-de-gibraltars.html</loc>
     <lastmod>2025-10-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://alberto-gonzalez.eu/posts/tying-together-climate-adaptation-transport-poverty-and-the-new-requirements-to-.html</loc>
+    <loc>https://alberto-gonzalez.eu/posts/tying-together-climate-adaptation-transport-poverty-and-the-new-requirements-to.html</loc>
     <lastmod>2025-09-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -79,7 +85,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://alberto-gonzalez.eu/posts/where-the-new-eib-advisory-assignment-in-spainsupporting-metro-de-madrid-in-the-.html</loc>
+    <loc>https://alberto-gonzalez.eu/posts/where-the-new-eib-advisory-assignment-in-spain-supporting-metro-de-madrid-in.html</loc>
     <lastmod>2025-07-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

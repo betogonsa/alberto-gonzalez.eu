@@ -399,3 +399,10 @@ footer {
     .nav-links { gap: 20px; }
     .subscribe-embed { display: flex; justify-content: center; }
 }
+
+/* ABOUT */
+.about-body { font-size: 0.98rem; color: var(--text); }
+.about-body p { margin-bottom: 18px; }
+.about-body h2 { font-size: 1.2rem; font-weight: 600; margin: 36px 0 12px; }
+.about-body ul { margin: 0 0 18px 22px; }
+.about-body li { margin-bottom: 6px; }
