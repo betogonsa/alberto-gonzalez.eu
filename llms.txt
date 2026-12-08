@@ -20,6 +20,7 @@ Before joining the EIB he managed Connecting Europe Facility (CEF) transport gra
 
 - [About Alberto González Sánchez](https://alberto-gonzalez.eu/about.html): biography and areas of work
 - [CV](https://alberto-gonzalez.eu/cv.html): short CV with experience and education ([PDF](https://alberto-gonzalez.eu/Alberto-Gonzalez-Sanchez-CV.pdf))
+- [Speaking](https://alberto-gonzalez.eu/speaking.html): talks and presentations since 2023
 - [Writing](https://alberto-gonzalez.eu/writing.html): all articles, newest first
 - [Contact](https://alberto-gonzalez.eu/contact.html)
 - [The mobility climate on Substack](https://albertogonzalezsanchez.substack.com/): newsletter, subscribe for new posts
@@ -41,3 +42,19 @@ Before joining the EIB he managed Connecting Europe Facility (CEF) transport gra
 - [Mainstreaming climate resilience](https://alberto-gonzalez.eu/posts/mainstreaming-climate-resilience.html) (June 2025): EU Parliament Event: Resilient Airports and Ports for a Sustainable Future
 - [TEN-T Nodes meeting in Bilbao](https://alberto-gonzalez.eu/posts/ten-t-nodes-meeting-in-bilbao.html) (June 2025): EIB Advisory, through the JASPERS initiative, is supporting the Spanish Ministry of Transport on TEN-T urban nodes...
 - [A (not-too-long) disclaimer](https://alberto-gonzalez.eu/posts/a-not-too-long-disclaimer.html) (June 2025): Welcome! Personal reflections on transport, mobility, sustainability, and climate from an EU perspective.
+
+## Speaking
+
+- 15 October 2026: "The EIB perspective on urban nodes: planning, investment priorities and project preparation". From the Node Across Europe: working lunch on urban nodes · EGTC Rhine-Alpine Corridor and Metropolregion Rheinland.
+- 1 October 2026: "EIB financing and advisory support for ports: unlocking private capital". Connecting Europe Days 2026, European Maritime Space Corridor meeting · European Commission, DG MOVE.
+- November 2025: "Urban nodes: planning requirements and investment needs". Meeting with the TEN-T European Coordinators · EIB and European Commission, DG MOVE.
+- 20 October 2025: "EIB Advisory services and transport project case studies". EIB Advisory Seminar · European Investment Bank · Madrid.
+- 24 June 2025: "Financing climate adaptation of transport infrastructure: the EIB perspective". Climate Adaptation in TEN-T: Resilient Airports and Ports for a Sustainable Future · SEA Milan Airports, event at the European Parliament · Brussels.
+- 18 June 2025: "Integrating climate change adaptation and resilience into sustainable urban mobility plans". Workshop on climate adaptation in sustainable urban mobility plans · EIB-JASPERS and the Spanish Ministry of Transport and Sustainable Mobility.
+- December 2024: "Mobility planning and investment gaps in TEN-T urban nodes". Workshop on TEN-T urban nodes in Spain · EIB-JASPERS and the Spanish Ministry of Transport.
+- 13 November 2024: "Urban nodes, planning and investment (joint plenary presentation)". Urban Nodes Platform · Eurocities and SCALE-UP · Antwerp.
+- June 2024: "Climate proofing of infrastructure: JASPERS methodologies and tools". Climate proofing workshop · EIB-JASPERS · Pamplona.
+- 21 March 2024: "The EIB-JASPERS perspective on decarbonisation and climate adaptation". The role of engineering and consultancy services in decarbonisation and climate change adaptation · TECNIBERIA.
+- 23 February 2024: "The JASPERS contribution to transport decarbonisation". The European framework for transport decarbonisation · BP Chair for a Sustainable Net Zero, Universidad Pontificia Comillas ICAI-ICADE.
+- 4–6 October 2023: "EIB-JASPERS support to Spanish urban nodes". Urban Mobility Days 2023 · European Commission, DG MOVE · Seville.
+- 13 September 2023: "Integrating social aspects into transport plans". Workshop on sustainable transport planning · EIB-JASPERS and EsadeEcPol.

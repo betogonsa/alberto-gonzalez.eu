@@ -461,3 +461,26 @@ footer {
     .nav-links { gap: 18px; }
     .page-content { padding-top: 104px; }
 }
+
+/* SPEAKING */
+.speaking-topics { font-family: 'Source Sans 3', sans-serif; margin: 4px 0 28px; }
+.speaking-topics span { display: block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.speaking-topics ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.speaking-topics li { font-size: 0.85rem; background: var(--accent-soft); color: var(--text); padding: 4px 12px; border-radius: 999px; }
+.speaking-year { font-family: 'Source Sans 3', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; color: var(--accent); margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.speaking-list { list-style: none; }
+.speaking-item { display: grid; grid-template-columns: 150px 1fr; column-gap: 16px; padding: 10px 0; }
+.speaking-date { grid-row: span 3; font-family: 'Source Sans 3', sans-serif; font-size: 0.85rem; color: var(--text-light); padding-top: 2px; }
+.speaking-talk { font-weight: 600; line-height: 1.45; }
+.speaking-meta { font-family: 'Source Sans 3', sans-serif; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; }
+.speaking-post { font-family: 'Source Sans 3', sans-serif; font-size: 0.85rem; margin-top: 2px; }
+.speaking-invite { margin-top: 36px; padding: 18px 20px; background: var(--accent-soft); border-radius: 8px; font-size: 0.95rem; }
+@media (max-width: 700px) {
+    .speaking-item { grid-template-columns: 1fr; }
+    .speaking-date { grid-row: auto; }
+}
+/* Phones: let the six menu items wrap neatly */
+@media (max-width: 560px) {
+    .nav-links { flex-wrap: wrap; justify-content: center; gap: 4px 14px; }
+    .nav-links a { font-size: 0.85rem; }
+}
