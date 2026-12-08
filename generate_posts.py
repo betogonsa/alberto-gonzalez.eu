@@ -111,6 +111,7 @@ TEMPLATE = """<!DOCTYPE html>
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="../about.html">About</a></li>
                 <li><a href="../cv.html">CV</a></li>
+                <li><a href="../speaking.html">Speaking</a></li>
                 <li><a href="../writing.html" class="active">Writing</a></li>
                 <li><a href="../contact.html">Contact</a></li>
             </ul>
@@ -449,6 +450,7 @@ def generate_sitemap(registry):
         (f'{SITE}/', latest, 'weekly', '1.0'),
         (f'{SITE}/about.html', latest, 'monthly', '0.9'),
         (f'{SITE}/cv.html', latest, 'monthly', '0.9'),
+        (f'{SITE}/speaking.html', latest, 'monthly', '0.8'),
         (f'{SITE}/writing.html', latest, 'weekly', '0.8'),
         (f'{SITE}/contact.html', latest, 'yearly', '0.5'),
     ]
@@ -489,6 +491,7 @@ Before joining the EIB he managed Connecting Europe Facility (CEF) transport gra
 
 - [About Alberto González Sánchez]({site}/about.html): biography and areas of work
 - [CV]({site}/cv.html): short CV with experience and education ([PDF]({site}/Alberto-Gonzalez-Sanchez-CV.pdf))
+- [Speaking]({site}/speaking.html): talks and presentations since 2023
 - [Writing]({site}/writing.html): all articles, newest first
 - [Contact]({site}/contact.html)
 - [The mobility climate on Substack]({substack}): newsletter, subscribe for new posts
@@ -498,7 +501,7 @@ Before joining the EIB he managed Connecting Europe Facility (CEF) transport gra
 """
 
 
-def generate_llms_txt(registry):
+def generate_llms_txt(registry, talks=()):
     lines = [LLMS_HEADER.format(site=SITE, substack=SUBSTACK_HOME).rstrip('\n'), '']
     for p in registry:
         excerpt = plain_text(display_excerpt(p))
@@ -509,10 +512,103 @@ def generate_llms_txt(registry):
         if excerpt:
             line += f": {excerpt}"
         lines.append(line)
+    if talks:
+        lines += ['', '## Speaking', '']
+        for t in talks:
+            lines.append(f"- {t.get('date_label', '')}: \"{t['talk']}\". {talk_meta(t)}.")
     with open('llms.txt', 'w', encoding='utf-8') as f:
         f.write('\n'.join(lines) + '\n')
     print(f"Generated llms.txt with {len(registry)} articles")
 
+
+
+# ---------------------------------------------------------------- speaking
+
+SPEAKING_FILE = "speaking.json"
+
+
+def load_speaking():
+    if not os.path.exists(SPEAKING_FILE):
+        return []
+    with open(SPEAKING_FILE, 'r', encoding='utf-8') as f:
+        talks = json.load(f)
+    return sorted(talks, key=lambda t: t.get('date', ''), reverse=True)
+
+
+def talk_meta(t):
+    parts = [t.get('event', ''), t.get('organiser', ''), t.get('location', '')]
+    return ' · '.join(p for p in parts if p)
+
+
+def speaking_list_html(talks):
+    out, year = [], None
+    for t in talks:
+        y = (t.get('date') or '')[:4]
+        if y != year:
+            if year is not None:
+                out.append('            </ul>')
+            out.append(f'            <h2 class="speaking-year">{y}</h2>')
+            out.append('            <ul class="speaking-list">')
+            year = y
+        item = [
+            '                <li class="speaking-item">',
+            f'                    <span class="speaking-date">{attr(t.get("date_label", ""))}</span>',
+            f'                    <span class="speaking-talk">{attr(t["talk"])}</span>',
+            f'                    <span class="speaking-meta">{attr(talk_meta(t))}</span>',
+        ]
+        if t.get('post'):
+            item.append(f'                    <span class="speaking-post"><a href="{attr(t["post"])}">Read the write-up of the event →</a></span>')
+        item.append('                </li>')
+        out.extend(item)
+    if year is not None:
+        out.append('            </ul>')
+    return '\n'.join(out)
+
+
+def speaking_jsonld(talks):
+    events = []
+    for t in talks:
+        ev = {
+            "@type": "Event",
+            "name": t.get('event', ''),
+            "startDate": t.get('date', ''),
+            "description": t['talk'],
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "organizer": {"@type": "Organization", "name": t.get('organiser', '')},
+            "performer": {"@type": "Person", "@id": f"{SITE}/#person", "name": "Alberto González Sánchez"},
+        }
+        if t.get('location'):
+            ev["location"] = {"@type": "Place", "name": t['location'],
+                              "address": {"@type": "PostalAddress", "addressLocality": t['location']}}
+        events.append(ev)
+    data = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Talks and presentations by Alberto González Sánchez",
+        "url": f"{SITE}/speaking.html",
+        "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": e} for i, e in enumerate(events)],
+    }
+    text = json.dumps(data, ensure_ascii=False, indent=4).replace('</', '<\\/')
+    body = '\n'.join('    ' + line for line in text.splitlines())
+    return f'    <script type="application/ld+json">\n{body}\n    </script>'
+
+
+def inject_between(filename, name, inner):
+    """Replace whatever sits between <!-- name:start --> and <!-- name:end -->."""
+    if not os.path.exists(filename):
+        return
+    with open(filename, 'r', encoding='utf-8') as f:
+        content = f.read()
+    pattern = rf'(<!-- {name}:start -->).*?(\s*<!-- {name}:end -->)'
+    content = re.sub(pattern, lambda m: f'{m.group(1)}\n{inner}{m.group(2)}', content, flags=re.DOTALL)
+    with open(filename, 'w', encoding='utf-8') as f:
+        f.write(content)
+
+
+def generate_speaking(talks):
+    inject_between('speaking.html', 'speaking', speaking_list_html(talks))
+    inject_between('speaking.html', 'speaking-jsonld', speaking_jsonld(talks))
+    print(f"Injected {len(talks)} talks into speaking.html")
 
 # ---------------------------------------------------------------- main
 
@@ -583,8 +679,10 @@ def main():
 
     inject_list('index.html', 'recent-posts', registry[:5], '                ')
     inject_list('writing.html', 'all-posts', registry, '            ')
+    talks = load_speaking()
+    generate_speaking(talks)
     generate_sitemap(registry)
-    generate_llms_txt(registry)
+    generate_llms_txt(registry, talks)
 
     print(f"\nDone! {len(registry)} total articles on site.")
 

@@ -1,0 +1,107 @@
+[
+  {
+    "date": "2026-10-15",
+    "date_label": "15 October 2026",
+    "talk": "The EIB perspective on urban nodes: planning, investment priorities and project preparation",
+    "event": "From the Node Across Europe: working lunch on urban nodes",
+    "organiser": "EGTC Rhine-Alpine Corridor and Metropolregion Rheinland",
+    "location": ""
+  },
+  {
+    "date": "2026-10-01",
+    "date_label": "1 October 2026",
+    "talk": "EIB financing and advisory support for ports: unlocking private capital",
+    "event": "Connecting Europe Days 2026, European Maritime Space Corridor meeting",
+    "organiser": "European Commission, DG MOVE",
+    "location": ""
+  },
+  {
+    "date": "2025-11",
+    "date_label": "November 2025",
+    "talk": "Urban nodes: planning requirements and investment needs",
+    "event": "Meeting with the TEN-T European Coordinators",
+    "organiser": "EIB and European Commission, DG MOVE",
+    "location": ""
+  },
+  {
+    "date": "2025-10-20",
+    "date_label": "20 October 2025",
+    "talk": "EIB Advisory services and transport project case studies",
+    "event": "EIB Advisory Seminar",
+    "organiser": "European Investment Bank",
+    "location": "Madrid"
+  },
+  {
+    "date": "2025-06-24",
+    "date_label": "24 June 2025",
+    "talk": "Financing climate adaptation of transport infrastructure: the EIB perspective",
+    "event": "Climate Adaptation in TEN-T: Resilient Airports and Ports for a Sustainable Future",
+    "organiser": "SEA Milan Airports, event at the European Parliament",
+    "location": "Brussels",
+    "post": "posts/mainstreaming-climate-resilience.html"
+  },
+  {
+    "date": "2025-06-18",
+    "date_label": "18 June 2025",
+    "talk": "Integrating climate change adaptation and resilience into sustainable urban mobility plans",
+    "event": "Workshop on climate adaptation in sustainable urban mobility plans",
+    "organiser": "EIB-JASPERS and the Spanish Ministry of Transport and Sustainable Mobility",
+    "location": ""
+  },
+  {
+    "date": "2024-12",
+    "date_label": "December 2024",
+    "talk": "Mobility planning and investment gaps in TEN-T urban nodes",
+    "event": "Workshop on TEN-T urban nodes in Spain",
+    "organiser": "EIB-JASPERS and the Spanish Ministry of Transport",
+    "location": ""
+  },
+  {
+    "date": "2024-11-13",
+    "date_label": "13 November 2024",
+    "talk": "Urban nodes, planning and investment (joint plenary presentation)",
+    "event": "Urban Nodes Platform",
+    "organiser": "Eurocities and SCALE-UP",
+    "location": "Antwerp"
+  },
+  {
+    "date": "2024-06",
+    "date_label": "June 2024",
+    "talk": "Climate proofing of infrastructure: JASPERS methodologies and tools",
+    "event": "Climate proofing workshop",
+    "organiser": "EIB-JASPERS",
+    "location": "Pamplona"
+  },
+  {
+    "date": "2024-03-21",
+    "date_label": "21 March 2024",
+    "talk": "The EIB-JASPERS perspective on decarbonisation and climate adaptation",
+    "event": "The role of engineering and consultancy services in decarbonisation and climate change adaptation",
+    "organiser": "TECNIBERIA",
+    "location": ""
+  },
+  {
+    "date": "2024-02-23",
+    "date_label": "23 February 2024",
+    "talk": "The JASPERS contribution to transport decarbonisation",
+    "event": "The European framework for transport decarbonisation",
+    "organiser": "BP Chair for a Sustainable Net Zero, Universidad Pontificia Comillas ICAI-ICADE",
+    "location": ""
+  },
+  {
+    "date": "2023-10-04",
+    "date_label": "4–6 October 2023",
+    "talk": "EIB-JASPERS support to Spanish urban nodes",
+    "event": "Urban Mobility Days 2023",
+    "organiser": "European Commission, DG MOVE",
+    "location": "Seville"
+  },
+  {
+    "date": "2023-09-13",
+    "date_label": "13 September 2023",
+    "talk": "Integrating social aspects into transport plans",
+    "event": "Workshop on sustainable transport planning",
+    "organiser": "EIB-JASPERS and EsadeEcPol",
+    "location": ""
+  }
+]
