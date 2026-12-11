@@ -351,6 +351,11 @@ def generate_llms_txt(registry, talks=()):
         if excerpt:
             line += f": {excerpt}"
         lines.append(line)
+    if EXTERNAL_PUBLICATIONS:
+        lines += ['', '## Also published', '']
+        for p in EXTERNAL_PUBLICATIONS:
+            co = f" (co-authored with {' and '.join(p['coauthors'])})" if p.get('coauthors') else ''
+            lines.append(f"- [{p['title']}]({p['url']}), {p['publisher']}, {p['date_label']}{co}: {p['summary']}")
     if talks:
         lines += ['', '## Speaking', '']
         for t in talks:
@@ -449,6 +454,73 @@ def generate_speaking(talks):
     inject_between('speaking.html', 'speaking-jsonld', speaking_jsonld(talks))
     print(f"Injected {len(talks)} talks into speaking.html")
 
+
+# ---------------------------------------------------------------- published elsewhere
+
+# Pieces published outside the newsletter. Shown on writing.html ("Also published"),
+# in llms.txt and in the structured data. Add new ones here.
+EXTERNAL_PUBLICATIONS = [
+    {
+        "title": "Boosting transport solutions for women in Spain",
+        "url": "https://www.eib.org/en/stories/transport-solutions-women",
+        "publisher": "European Investment Bank",
+        "date": "2022-03-08",
+        "date_label": "March 2022",
+        "coauthors": ["Maja Roginska", "Carmen Niethammer"],
+        "summary": "Women are the main users of sustainable transport, yet their needs are often missing from transport plans. "
+                   "The article sets out what planners can do about it, and how JASPERS supports Andalusia with a "
+                   "gender-inclusive methodology for its metropolitan transport plans.",
+    },
+]
+
+
+def elsewhere_html(pubs):
+    if not pubs:
+        return ''
+    out = ['            <h2 class="elsewhere-title">Also published</h2>',
+           '            <ul class="elsewhere-list">']
+    for p in pubs:
+        co = ''
+        if p.get('coauthors'):
+            co = ', with ' + ' and '.join(p['coauthors'])
+        out += [
+            '                <li class="elsewhere-item">',
+            f'                    <a href="{attr(p["url"])}" target="_blank" rel="noopener" class="elsewhere-link">{attr(p["title"])}</a>',
+            f'                    <span class="elsewhere-meta">{attr(p["publisher"])} · {attr(p["date_label"])}{attr(co)}</span>',
+            f'                    <span class="elsewhere-summary">{attr(p["summary"])}</span>',
+            '                </li>',
+        ]
+    out.append('            </ul>')
+    return '\n'.join(out)
+
+
+def elsewhere_jsonld(pubs):
+    if not pubs:
+        return ''
+    items = []
+    for p in pubs:
+        authors = [{"@type": "Person", "@id": f"{SITE}/#person", "name": "Alberto González Sánchez", "url": SITE}]
+        authors += [{"@type": "Person", "name": n} for n in p.get('coauthors', [])]
+        items.append({
+            "@type": "Article",
+            "headline": p['title'],
+            "url": p['url'],
+            "datePublished": p['date'],
+            "description": p['summary'],
+            "inLanguage": "en",
+            "author": authors,
+            "publisher": {"@type": "Organization", "name": p['publisher']},
+        })
+    data = {"@context": "https://schema.org", "@graph": items}
+    text = json.dumps(data, ensure_ascii=False, indent=4).replace('</', '<\\/')
+    body = '\n'.join('    ' + line for line in text.splitlines())
+    return f'    <script type="application/ld+json">\n{body}\n    </script>'
+
+
+def generate_elsewhere():
+    inject_between('writing.html', 'elsewhere', elsewhere_html(EXTERNAL_PUBLICATIONS))
+    inject_between('writing.html', 'elsewhere-jsonld', elsewhere_jsonld(EXTERNAL_PUBLICATIONS))
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -505,6 +577,7 @@ def main():
     inject_list('writing.html', 'all-posts', registry, '            ')
     talks = load_speaking()
     generate_speaking(talks)
+    generate_elsewhere()
     generate_sitemap(registry)
     generate_llms_txt(registry, talks)
 
