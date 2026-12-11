@@ -1,6 +1,6 @@
 const POSTS_INDEX = [
   {
-    "title": "A few years ago, one of my daughters broke her arm",
+    "title": "A system under presure",
     "slug": "a-few-years-ago-one-of-my-daughters-broke-her-arm",
     "date": "2026-11-04",
     "url": "https://writing.alberto-gonzalez.eu/p/a-few-years-ago-one-of-my-daughters"
