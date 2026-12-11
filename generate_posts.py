@@ -1,24 +1,22 @@
 #!/usr/bin/env python3
 """
-Fetches the Substack RSS feed and builds the site from it.
+Builds the site's post lists from the newsletter feed.
 
-- posts_registry.json is the persistent memory of all posts. Posts are never deleted.
-- Posts are matched to the registry by their Substack URL, so retitling a post on
-  Substack does not create a duplicate page.
-- Every run rebuilds all article pages, the post lists on index.html and writing.html,
-  sitemap.xml, robots.txt and llms.txt.
+The full articles live on Substack at https://writing.alberto-gonzalez.eu.
+This site keeps:
+- posts_registry.json: the persistent memory of all posts (never deleted).
+  Posts are matched by their Substack address, so retitling on Substack never
+  creates a duplicate.
+- A small forwarding page at every address a post has had on this site
+  (posts/<slug>.html and any old_slugs), sending readers and search engines to
+  the full article on writing.alberto-gonzalez.eu.
+- The post cards on index.html and writing.html, sitemap.xml, robots.txt and
+  llms.txt, all rebuilt on every run, plus the Speaking page from speaking.json.
 
 Optional per-post fields you can edit by hand in posts_registry.json:
-  display_title     Title shown on this site, instead of the Substack title
-                    (e.g. to fix ALL-CAPS titles).
+  display_title     Title shown on this site, instead of the Substack title.
   excerpt_override  Summary shown on this site, instead of the automatic one.
-  old_slugs         Earlier web addresses of the post. A small redirect page is kept
-                    at each one so old links keep working.
-
-To add or edit a post by hand:
-1. Edit posts_registry.json (title, slug, date, date_long, excerpt, url, substack_url)
-2. Put/edit the HTML file in posts/
-3. Commit and push
+  old_slugs         Earlier addresses of the post on this site.
 """
 
 import feedparser
@@ -33,8 +31,9 @@ import urllib.error
 from datetime import datetime
 
 SITE = "https://alberto-gonzalez.eu"
-FEED_URL = "https://albertogonzalezsanchez.substack.com/feed"
-SUBSTACK_HOME = "https://albertogonzalezsanchez.substack.com/"
+NEWSLETTER = "https://writing.alberto-gonzalez.eu"
+FEED_URL = f"{NEWSLETTER}/feed"
+SUBSTACK_HOME = f"{NEWSLETTER}/"
 POSTS_DIR = "posts"
 REGISTRY_FILE = "posts_registry.json"
 
@@ -53,96 +52,6 @@ def analytics_snippet(path):
             f'    <noscript><img src="{base}?p={p}" alt="" style="position:absolute;width:1px;height:1px;opacity:0"></noscript>')
 
 
-TEMPLATE = """<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{title} | Alberto González Sánchez</title>
-    <meta name="description" content="{description}">
-    <meta name="author" content="Alberto González Sánchez">
-    <meta name="keywords" content="Alberto González Sánchez, EIB, European Investment Bank, transport, {keywords}">
-    <meta property="og:type" content="article">
-    <meta property="og:site_name" content="Alberto González Sánchez">
-    <meta property="og:locale" content="en_GB">
-    <meta property="og:title" content="{title}">
-    <meta property="og:description" content="{description}">
-    <meta property="og:url" content="{page_url}">
-    <meta property="og:image" content="{image}">
-    <meta property="article:author" content="Alberto González Sánchez">
-    <meta property="article:published_time" content="{date_iso}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{title}">
-    <meta name="twitter:description" content="{description}">
-    <meta name="twitter:image" content="{image}">
-    <link rel="canonical" href="{page_url}">
-    <link rel="icon" type="image/jpeg" href="../picture_linkedin.jpg">
-    <script type="application/ld+json">
-{jsonld}
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css">
-    <style>
-        .article-header {{ padding-top:20px; margin-bottom:32px; border-bottom:1px solid var(--border); padding-bottom:24px; }}
-        .article-header h1 {{ font-size:1.8rem; font-weight:700; line-height:1.3; margin-bottom:8px; }}
-        .article-date {{ font-family:'Source Sans 3',sans-serif; font-size:0.85rem; color:var(--text-light); }}
-        .article-body {{ font-size:0.95rem; line-height:1.9; color:var(--text); }}
-        .article-body p {{ margin-bottom:16px; }}
-        .article-body h2,.article-body h3,.article-body h4 {{ font-family:'Lora',serif; margin-top:32px; margin-bottom:12px; }}
-        .article-body h2 {{ font-size:1.3rem; }} .article-body h3 {{ font-size:1.15rem; }}
-        .article-body img {{ max-width:100%; height:auto; border-radius:8px; margin:16px 0; }}
-        .article-body blockquote {{ border-left:3px solid var(--accent); padding-left:16px; margin:16px 0; font-style:italic; color:var(--text-secondary); }}
-        .article-body ul,.article-body ol {{ margin:12px 0; padding-left:24px; }}
-        .article-body li {{ margin-bottom:6px; }}
-        .article-body a {{ color:var(--accent); }}
-        .article-footer {{ margin-top:48px; padding-top:24px; border-top:1px solid var(--border); font-family:'Source Sans 3',sans-serif; font-size:0.9rem; color:var(--text-secondary); }}
-        .article-footer a {{ font-weight:600; }}
-        .article-body .subscription-widget-wrap-editor,.article-body .subscription-widget,.article-body .button-wrapper,.article-body .captioned-button-wrap {{ display:none; }}
-    </style>
-    {analytics}
-</head>
-<body>
-    <nav>
-        <div class="nav-inner">
-            <a href="../index.html" class="nav-name">Alberto González Sánchez</a>
-            <ul class="nav-links">
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="../about.html">About</a></li>
-                <li><a href="../cv.html">CV</a></li>
-                <li><a href="../speaking.html">Speaking</a></li>
-                <li><a href="../writing.html" class="active">Writing</a></li>
-                <li><a href="../contact.html">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-    <div class="container">
-        <div class="page-content">
-            <div class="article-header">
-                <h1>{title}</h1>
-                <p class="article-date">By <a href="../about.html">Alberto González Sánchez</a> · {date} · Originally published on <a href="{substack_url}" target="_blank" rel="noopener"><em>The mobility climate</em></a></p>
-            </div>
-            <div class="article-body">
-                {content}
-            </div>
-            <div class="article-footer">
-                <p>This article was originally published on <a href="{substack_url}" target="_blank" rel="noopener">The mobility climate</a> on Substack.</p>
-                <p style="margin-top:12px;">
-                    <a href="../writing.html">← All articles</a> ·
-                    <a href="../index.html">Home</a>
-                </p>
-            </div>
-        </div>
-        <footer>
-            All views expressed on this site and in my newsletter are personal and do not represent the positions of the European Investment Bank.
-            <br>© {year} Alberto González Sánchez
-        </footer>
-    </div>
-</body>
-</html>"""
-
-
 REDIRECT_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -153,7 +62,7 @@ REDIRECT_TEMPLATE = """<!DOCTYPE html>
     <meta http-equiv="refresh" content="0; url={target}">
 </head>
 <body>
-    <p>This article has moved to <a href="{target}">{target}</a>.</p>
+    <p>This article is on <a href="{target}">{target}</a>.</p>
 </body>
 </html>"""
 
@@ -176,16 +85,9 @@ def slugify(title, max_len=80):
 
 
 def norm_url(url):
-    return (url or '').split('?')[0].rstrip('/').lower()
-
-
-def clean_content(html_content):
-    if not html_content:
-        return ""
-    html_content = re.sub(r'<div class="subscription-widget-wrap-editor".*?</div>\s*</div>\s*</div>', '', html_content, flags=re.DOTALL)
-    html_content = re.sub(r'<p class="button-wrapper".*?</p>', '', html_content, flags=re.DOTALL)
-    html_content = re.sub(r'<div class="captioned-button-wrap".*?</div>\s*</div>', '', html_content, flags=re.DOTALL)
-    return html_content
+    """Compare Substack addresses by their path (/p/slug), whatever the domain."""
+    path = urllib.parse.urlparse(url or '').path
+    return path.rstrip('/').lower()
 
 
 def plain_text(html_content):
@@ -229,19 +131,6 @@ def display_title(entry):
 def display_excerpt(entry):
     return entry.get('excerpt_override') or entry.get('excerpt', '')
 
-
-def stored_body(slug):
-    """Article body from an already generated page (used for posts no longer in the RSS feed)."""
-    path = os.path.join(POSTS_DIR, f"{slug}.html")
-    if not os.path.exists(path):
-        return None
-    with open(path, 'r', encoding='utf-8') as f:
-        page = f.read()
-    m = re.search(r'<div class="article-body">\s*(.*?)\s*</div>\s*<div class="article-footer">', page, re.DOTALL)
-    return m.group(1) if m else None
-
-
-# ---------------------------------------------------------------- registry
 
 def load_registry():
     if os.path.exists(REGISTRY_FILE):
@@ -348,64 +237,16 @@ def fetch_feed_items():
 
 # ---------------------------------------------------------------- pages
 
-def article_jsonld(entry, page_url, description, image):
-    data = {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": display_title(entry),
-        "description": description,
-        "datePublished": entry.get('date', ''),
-        "url": page_url,
-        "mainEntityOfPage": page_url,
-        "inLanguage": "en",
-        "author": {
-            "@type": "Person",
-            "@id": f"{SITE}/#person",
-            "name": "Alberto González Sánchez",
-            "url": f"{SITE}/about.html",
-        },
-        "isPartOf": {
-            "@type": "Periodical",
-            "name": "The mobility climate",
-            "url": SUBSTACK_HOME,
-        },
-    }
-    if entry.get('substack_url'):
-        data["sameAs"] = entry['substack_url']
-    if image:
-        data["image"] = image
-    text = json.dumps(data, ensure_ascii=False, indent=4)
-    return '\n'.join('    ' + line for line in text.splitlines()).replace('</', '<\\/')
+def article_url(entry):
+    """Where the full article lives: on Substack at writing.alberto-gonzalez.eu."""
+    return entry.get('substack_url') or f"{SITE}/{entry['url']}"
 
 
-def write_article_page(entry, content):
-    slug = entry['slug']
-    page_url = f"{SITE}/posts/{slug}.html"
-    title = display_title(entry)
-    description = display_excerpt(entry) or extract_description(content)
-    image = entry.get('thumbnail') or f"{SITE}/picture_linkedin.jpg"
-    year = (entry.get('date') or str(datetime.now().year))[:4]
-    date_str = ''
-    if entry.get('date'):
-        date_str = datetime.strptime(entry['date'], '%Y-%m-%d').strftime('%B %d, %Y')
-    page_html = TEMPLATE.format(
-        title=attr(title), description=attr(description), keywords=attr(extract_keywords(title)),
-        page_url=page_url, image=attr(image), date_iso=entry.get('date', ''),
-        jsonld=article_jsonld(entry, page_url, description, image),
-        analytics=analytics_snippet(f"/posts/{slug}.html"),
-        date=date_str, year=year,
-        substack_url=attr(entry.get('substack_url') or SUBSTACK_HOME), content=content,
-    )
-    with open(os.path.join(POSTS_DIR, f"{slug}.html"), 'w', encoding='utf-8') as f:
-        f.write(page_html)
-
-
-def write_redirects(entry):
-    target = f"{SITE}/posts/{entry['slug']}.html"
-    for old in entry.get('old_slugs', []):
-        if old == entry['slug']:
-            continue
-        with open(os.path.join(POSTS_DIR, f"{old}.html"), 'w', encoding='utf-8') as f:
+def write_forwarding_pages(entry):
+    """Every address the post has had on this site forwards to the full article."""
+    target = attr(article_url(entry))
+    for slug in [entry['slug']] + entry.get('old_slugs', []):
+        with open(os.path.join(POSTS_DIR, f"{slug}.html"), 'w', encoding='utf-8') as f:
             f.write(REDIRECT_TEMPLATE.format(title=attr(display_title(entry)), target=target))
 
 
@@ -417,7 +258,7 @@ def build_card_html(entry):
     excerpt = display_excerpt(entry)
     excerpt_html = f'<span class="post-excerpt">{attr(excerpt)}</span>' if excerpt else ''
     return f'''                    <li class="post-card">
-                        <a href="{entry['url']}">
+                        <a href="{attr(article_url(entry))}">
                             <div class="post-card-image">{img_html}</div>
                             <div class="post-card-body">
                                 <span class="post-title">{title}</span>
@@ -454,8 +295,6 @@ def generate_sitemap(registry):
         (f'{SITE}/writing.html', latest, 'weekly', '0.8'),
         (f'{SITE}/contact.html', latest, 'yearly', '0.5'),
     ]
-    for p in registry:
-        urls.append((f"{SITE}/{p['url']}", p.get('date') or latest, 'monthly', '0.7'))
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, lastmod, freq, prio in urls:
         xml.append(f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lastmod}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>')
@@ -494,7 +333,7 @@ Before joining the EIB he managed Connecting Europe Facility (CEF) transport gra
 - [Speaking]({site}/speaking.html): talks and presentations since 2023
 - [Writing]({site}/writing.html): all articles, newest first
 - [Contact]({site}/contact.html)
-- [The mobility climate on Substack]({substack}): newsletter, subscribe for new posts
+- [The mobility climate]({substack}): his newsletter, where the full articles are published (subscribe for new posts)
 - [LinkedIn](https://www.linkedin.com/in/albertogonzalezsanchez/)
 
 ## Articles
@@ -506,7 +345,7 @@ def generate_llms_txt(registry, talks=()):
     for p in registry:
         excerpt = plain_text(display_excerpt(p))
         date = p.get('date_long', '')
-        line = f"- [{display_title(p)}]({SITE}/{p['url']})"
+        line = f"- [{display_title(p)}]({article_url(p)})"
         if date:
             line += f" ({date})"
         if excerpt:
@@ -614,14 +453,13 @@ def generate_speaking(talks):
 
 def main():
     print("=" * 60)
-    print("Substack Article Page Generator (with Registry)")
+    print("Site builder: post lists, forwarding pages, llms.txt, speaking")
     print("=" * 60)
 
     registry = load_registry()
     print(f"Registry: {len(registry)} existing posts.")
 
     items = fetch_feed_items()
-    feed_content = {}
     if not items:
         print("No items fetched. Using existing registry only.")
     os.makedirs(POSTS_DIR, exist_ok=True)
@@ -648,32 +486,18 @@ def main():
                 entry['substack_url'] = item['link']
             if item.get('description'):
                 entry['excerpt'] = extract_description(item['description'], max_length=150)
-        feed_content[entry['slug']] = clean_content(item['content'])
+            if not entry.get('thumbnail'):
+                entry['thumbnail'] = extract_thumbnail(item.get('content', ''))
     print(f"{new_count} new, {len(registry)} total.")
 
-    # Rebuild every article page: from the feed when available, otherwise from the stored page.
     for entry in registry:
         entry['url'] = f"posts/{entry['slug']}.html"
-        content = feed_content.get(entry['slug'])
-        if content is None:
-            content = stored_body(entry['slug'])
-            if content is None:
-                for old in entry.get('old_slugs', []):
-                    content = stored_body(old)
-                    if content is not None:
-                        break
-        if content is None:
-            print(f"  WARNING: no content found for {entry['slug']}, page not rebuilt")
-            continue
-        if not entry.get('thumbnail'):
-            entry['thumbnail'] = extract_thumbnail(content)
-        write_article_page(entry, content)
-        write_redirects(entry)
+        write_forwarding_pages(entry)
 
     registry.sort(key=lambda p: p.get('date', ''), reverse=True)
     save_registry(registry)
 
-    posts_index = [{'title': display_title(p), 'slug': p['slug'], 'date': p.get('date', ''), 'url': p['url']} for p in registry]
+    posts_index = [{'title': display_title(p), 'slug': p['slug'], 'date': p.get('date', ''), 'url': article_url(p)} for p in registry]
     with open('posts_index.js', 'w', encoding='utf-8') as f:
         f.write(f"const POSTS_INDEX = {json.dumps(posts_index, ensure_ascii=False, indent=2)};")
 
