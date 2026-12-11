@@ -20,7 +20,7 @@ Before joining the EIB he managed Connecting Europe Facility (CEF) transport gra
 
 - [About Alberto González Sánchez](https://alberto-gonzalez.eu/about.html): biography and areas of work
 - [CV](https://alberto-gonzalez.eu/cv.html): short CV with experience and education ([PDF](https://alberto-gonzalez.eu/Alberto-Gonzalez-Sanchez-CV.pdf))
-- [Speaking](https://alberto-gonzalez.eu/speaking.html): talks and presentations since 2023
+- [Speaking](https://alberto-gonzalez.eu/speaking.html): talks and presentations
 - [Writing](https://alberto-gonzalez.eu/writing.html): all articles, newest first
 - [Contact](https://alberto-gonzalez.eu/contact.html)
 - [The mobility climate](https://writing.alberto-gonzalez.eu/): his newsletter, where the full articles are published (subscribe for new posts)
@@ -47,6 +47,16 @@ Before joining the EIB he managed Connecting Europe Facility (CEF) transport gra
 
 - [Boosting transport solutions for women in Spain](https://www.eib.org/en/stories/transport-solutions-women), European Investment Bank, March 2022 (co-authored with Maja Roginska and Carmen Niethammer): Women are the main users of sustainable transport, yet their needs are often missing from transport plans. The article sets out what planners can do about it, and how JASPERS supports Andalusia with a gender-inclusive methodology for its metropolitan transport plans.
 
+## Independent sources that name him
+
+- [European Commission](https://transport.ec.europa.eu/news-events/main-events/connecting-europe-days-2026/programme/1-october-2026_en): Connecting Europe Days 2026 programme: speaker at the European Maritime Space corridor meeting
+- [EGTC Rhine-Alpine Corridor](https://www.egtc-rhine-alpine.eu/rhine-alpine-news/rhine-alpine-news-21-10-2026/): Report on 'From the Node Across Europe': invited respondent for the European Investment Bank
+- [Eurocities](https://eurocities.idloom.events/UrbanNodesPlatform2/pages/speakers): Urban Nodes Platform, Antwerp: speaker profile on EIB-JASPERS support to Spain's TEN-T urban nodes
+- [Interempresas](https://www.interempresas.net/Mineria/556956-Tecniberia-aboga-incorporar-resiliencia-climatica-diseno-financiacion-proyectos.html): Coverage of the TECNIBERIA conference on climate resilience of infrastructure, quoting him as EIB senior transport specialist
+- [EsadeEcPol](https://www.esade.edu/ecpol/wp-content/uploads/2023/11/AAFF_EcPol_Case_Study_BEI_ENG_v6.pdf): Report on social impacts in transport planning (Granada metropolitan plan): led the JASPERS-EIB contribution
+- [European Investment Bank](https://www.eib.org/en/stories/transport-solutions-women): Co-author of 'Boosting transport solutions for women in Spain'
+- [Spanish Ministry of Transport](https://www.transportes.gob.es/recursos_mfom/comodin/recursos/jasper.pdf): Presentation 'How JASPERS can help prepare projects and proposals'
+
 ## Speaking
 
 - 15 October 2026: "The EIB perspective on urban nodes: planning, investment priorities and project preparation". From the Node Across Europe: working lunch on urban nodes · EGTC Rhine-Alpine Corridor and Metropolregion Rheinland · Brussels. Source: https://www.egtc-rhine-alpine.eu/rhine-alpine-news/rhine-alpine-news-21-10-2026/
@@ -62,3 +72,4 @@ Before joining the EIB he managed Connecting Europe Facility (CEF) transport gra
 - 23 February 2024: "The JASPERS contribution to transport decarbonisation". The European framework for transport decarbonisation · BP Chair for a Sustainable Net Zero, Universidad Pontificia Comillas ICAI-ICADE · Madrid. Source: https://www.comillas.edu/noticias/el-foro-bp-de-energia-y-sostenibilidad-evalua-el-nuevo-marco-europeo-para-la-descarbonizacion-del-transporte/
 - 4–6 October 2023: "EIB-JASPERS support to Spanish urban nodes". Urban Mobility Days 2023 · European Commission, DG MOVE · Seville. Source: https://urban-mobility-observatory.transport.ec.europa.eu/news-events/news/re-live-urban-mobility-days-2023-2023-10-18_en
 - 13 September 2023: "Integrating social aspects into transport plans". Workshop on sustainable transport planning · EIB-JASPERS and EsadeEcPol · Madrid. Source: https://www.esade.edu/ecpol/wp-content/uploads/2023/11/AAFF_EcPol_Case_Study_BEI_ENG_v6.pdf
+- June 2019: "How JASPERS can help prepare projects and proposals". Presentation published by the Spanish Ministry of Transport. Source: https://www.transportes.gob.es/recursos_mfom/comodin/recursos/jasper.pdf
