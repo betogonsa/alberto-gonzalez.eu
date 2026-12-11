@@ -359,7 +359,8 @@ def generate_llms_txt(registry, talks=()):
     if talks:
         lines += ['', '## Speaking', '']
         for t in talks:
-            lines.append(f"- {t.get('date_label', '')}: \"{t['talk']}\". {talk_meta(t)}.")
+            src = f" Source: {t['url']}" if t.get('url') else ''
+            lines.append(f"- {t.get('date_label', '')}: \"{t['talk']}\". {talk_meta(t)}.{src}")
     with open('llms.txt', 'w', encoding='utf-8') as f:
         f.write('\n'.join(lines) + '\n')
     print(f"Generated llms.txt with {len(registry)} articles")
@@ -394,11 +395,16 @@ def speaking_list_html(talks):
             out.append(f'            <h2 class="speaking-year">{y}</h2>')
             out.append('            <ul class="speaking-list">')
             year = y
+        event = attr(t.get('event', ''))
+        if t.get('url'):
+            event = f'<a href="{attr(t["url"])}" target="_blank" rel="noopener">{event}</a>'
+        rest = ' · '.join(attr(p) for p in (t.get('organiser', ''), t.get('location', '')) if p)
+        meta = event + (' · ' + rest if rest else '')
         item = [
             '                <li class="speaking-item">',
             f'                    <span class="speaking-date">{attr(t.get("date_label", ""))}</span>',
             f'                    <span class="speaking-talk">{attr(t["talk"])}</span>',
-            f'                    <span class="speaking-meta">{attr(talk_meta(t))}</span>',
+            f'                    <span class="speaking-meta">{meta}</span>',
         ]
         if t.get('post'):
             item.append(f'                    <span class="speaking-post"><a href="{attr(t["post"])}">Read the write-up of the event →</a></span>')
@@ -421,6 +427,8 @@ def speaking_jsonld(talks):
             "organizer": {"@type": "Organization", "name": t.get('organiser', '')},
             "performer": {"@type": "Person", "@id": f"{SITE}/#person", "name": "Alberto González Sánchez"},
         }
+        if t.get('url'):
+            ev["url"] = t['url']
         if t.get('location'):
             ev["location"] = {"@type": "Place", "name": t['location'],
                               "address": {"@type": "PostalAddress", "addressLocality": t['location']}}
