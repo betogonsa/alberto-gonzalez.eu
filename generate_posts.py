@@ -330,7 +330,7 @@ Before joining the EIB he managed Connecting Europe Facility (CEF) transport gra
 
 - [About Alberto González Sánchez]({site}/about.html): biography and areas of work
 - [CV]({site}/cv.html): short CV with experience and education ([PDF]({site}/Alberto-Gonzalez-Sanchez-CV.pdf))
-- [Speaking]({site}/speaking.html): talks and presentations since 2023
+- [Speaking]({site}/speaking.html): talks and presentations
 - [Writing]({site}/writing.html): all articles, newest first
 - [Contact]({site}/contact.html)
 - [The mobility climate]({substack}): his newsletter, where the full articles are published (subscribe for new posts)
@@ -356,6 +356,10 @@ def generate_llms_txt(registry, talks=()):
         for p in EXTERNAL_PUBLICATIONS:
             co = f" (co-authored with {' and '.join(p['coauthors'])})" if p.get('coauthors') else ''
             lines.append(f"- [{p['title']}]({p['url']}), {p['publisher']}, {p['date_label']}{co}: {p['summary']}")
+    if MENTIONS:
+        lines += ['', '## Independent sources that name him', '']
+        for m in MENTIONS:
+            lines.append(f"- [{m['source']}]({m['url']}): {m['about']}")
     if talks:
         lines += ['', '## Speaking', '']
         for t in talks:
@@ -529,6 +533,59 @@ def generate_elsewhere():
     inject_between('writing.html', 'elsewhere', elsewhere_html(EXTERNAL_PUBLICATIONS))
     inject_between('writing.html', 'elsewhere-jsonld', elsewhere_jsonld(EXTERNAL_PUBLICATIONS))
 
+
+# ---------------------------------------------------------------- independent mentions
+
+# Pages on other organisations' websites that name Alberto González Sánchez.
+# They go into llms.txt and into the structured data ("subjectOf") on the home
+# and About pages, so search engines and AI tools can connect them to this site.
+MENTIONS = [
+    {"url": "https://transport.ec.europa.eu/news-events/main-events/connecting-europe-days-2026/programme/1-october-2026_en",
+     "source": "European Commission", "date": "2026-10-01",
+     "about": "Connecting Europe Days 2026 programme: speaker at the European Maritime Space corridor meeting"},
+    {"url": "https://www.egtc-rhine-alpine.eu/rhine-alpine-news/rhine-alpine-news-21-10-2026/",
+     "source": "EGTC Rhine-Alpine Corridor", "date": "2026-10-21",
+     "about": "Report on 'From the Node Across Europe': invited respondent for the European Investment Bank"},
+    {"url": "https://eurocities.idloom.events/UrbanNodesPlatform2/pages/speakers",
+     "source": "Eurocities", "date": "2024-11-13",
+     "about": "Urban Nodes Platform, Antwerp: speaker profile on EIB-JASPERS support to Spain's TEN-T urban nodes"},
+    {"url": "https://www.interempresas.net/Mineria/556956-Tecniberia-aboga-incorporar-resiliencia-climatica-diseno-financiacion-proyectos.html",
+     "source": "Interempresas", "date": "2024-03-21",
+     "about": "Coverage of the TECNIBERIA conference on climate resilience of infrastructure, quoting him as EIB senior transport specialist"},
+    {"url": "https://www.esade.edu/ecpol/wp-content/uploads/2023/11/AAFF_EcPol_Case_Study_BEI_ENG_v6.pdf",
+     "source": "EsadeEcPol", "date": "2023-11-23",
+     "about": "Report on social impacts in transport planning (Granada metropolitan plan): led the JASPERS-EIB contribution"},
+    {"url": "https://www.eib.org/en/stories/transport-solutions-women",
+     "source": "European Investment Bank", "date": "2022-03-08",
+     "about": "Co-author of 'Boosting transport solutions for women in Spain'"},
+    {"url": "https://www.transportes.gob.es/recursos_mfom/comodin/recursos/jasper.pdf",
+     "source": "Spanish Ministry of Transport", "date": "2019-06",
+     "about": "Presentation 'How JASPERS can help prepare projects and proposals'"},
+]
+
+
+def mentions_jsonld():
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": f"{SITE}/#person",
+        "name": "Alberto González Sánchez",
+        "subjectOf": [
+            {"@type": "WebPage", "url": m["url"], "name": m["about"],
+             "publisher": {"@type": "Organization", "name": m["source"]},
+             "datePublished": m["date"]}
+            for m in MENTIONS
+        ],
+    }
+    text = json.dumps(data, ensure_ascii=False, indent=4).replace('</', '<\\/')
+    body = '\n'.join('    ' + line for line in text.splitlines())
+    return f'    <script type="application/ld+json">\n{body}\n    </script>'
+
+
+def generate_mentions():
+    for page in ('index.html', 'about.html'):
+        inject_between(page, 'mentions-jsonld', mentions_jsonld())
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -586,6 +643,7 @@ def main():
     talks = load_speaking()
     generate_speaking(talks)
     generate_elsewhere()
+    generate_mentions()
     generate_sitemap(registry)
     generate_llms_txt(registry, talks)
 
