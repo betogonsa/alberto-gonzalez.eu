@@ -420,29 +420,56 @@ def speaking_list_html(talks):
 
 
 def speaking_jsonld(talks):
-    events = []
+    """Talks with a known place (or online) are marked up as Events, which Google
+    validates strictly (location is required). Talks without a known place are
+    marked up as presentations (CreativeWork), so nothing invalid is published."""
+    person = {"@type": "Person", "@id": f"{SITE}/#person", "name": "Alberto González Sánchez"}
+    items = []
     for t in talks:
-        ev = {
-            "@type": "Event",
-            "name": t.get('event', ''),
-            "startDate": t.get('date', ''),
-            "description": t['talk'],
-            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-            "organizer": {"@type": "Organization", "name": t.get('organiser', '')},
-            "performer": {"@type": "Person", "@id": f"{SITE}/#person", "name": "Alberto González Sánchez"},
-        }
-        if t.get('url'):
-            ev["url"] = t['url']
-        if t.get('location'):
-            ev["location"] = {"@type": "Place", "name": t['location'],
-                              "address": {"@type": "PostalAddress", "addressLocality": t['location']}}
-        events.append(ev)
+        organiser = {"@type": "Organization", "name": t['organiser']} if t.get('organiser') else None
+        if t.get('location') or t.get('online'):
+            ev = {
+                "@type": "Event",
+                "name": t.get('event', ''),
+                "description": t['talk'],
+                "startDate": t.get('date', ''),
+                "eventStatus": "https://schema.org/EventScheduled",
+                "image": f"{SITE}/picture_linkedin.jpg",
+                "performer": person,
+            }
+            if len(t.get('date', '')) == 10:
+                ev["endDate"] = t.get('end_date', t['date'])
+            if t.get('online'):
+                ev["eventAttendanceMode"] = "https://schema.org/OnlineEventAttendanceMode"
+                ev["location"] = {"@type": "VirtualLocation", "url": t.get('url') or f"{SITE}/speaking.html"}
+            else:
+                ev["eventAttendanceMode"] = "https://schema.org/OfflineEventAttendanceMode"
+                ev["location"] = {"@type": "Place", "name": t['location'],
+                                  "address": {"@type": "PostalAddress", "addressLocality": t['location']}}
+            if organiser:
+                ev["organizer"] = organiser
+            if t.get('url'):
+                ev["url"] = t['url']
+            items.append(ev)
+        else:
+            cw = {
+                "@type": "CreativeWork",
+                "name": t['talk'],
+                "description": t.get('event', ''),
+                "dateCreated": t.get('date', ''),
+                "author": person,
+            }
+            if organiser:
+                cw["sourceOrganization"] = organiser
+            if t.get('url'):
+                cw["url"] = t['url']
+            items.append(cw)
     data = {
         "@context": "https://schema.org",
         "@type": "ItemList",
         "name": "Talks and presentations by Alberto González Sánchez",
         "url": f"{SITE}/speaking.html",
-        "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": e} for i, e in enumerate(events)],
+        "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": e} for i, e in enumerate(items)],
     }
     text = json.dumps(data, ensure_ascii=False, indent=4).replace('</', '<\\/')
     body = '\n'.join('    ' + line for line in text.splitlines())

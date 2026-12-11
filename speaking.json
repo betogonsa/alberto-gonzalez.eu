@@ -50,7 +50,8 @@
     "event": "Workshop on climate adaptation in sustainable urban mobility plans",
     "organiser": "EIB-JASPERS and the Spanish Ministry of Transport and Sustainable Mobility",
     "location": "",
-    "url": "https://jaspers.eib.org/knowledge/events/climate-plans-urban-mobility-system"
+    "url": "https://jaspers.eib.org/knowledge/events/climate-plans-urban-mobility-system",
+    "online": true
   },
   {
     "date": "2024-12",
@@ -102,7 +103,8 @@
     "event": "Urban Mobility Days 2023",
     "organiser": "European Commission, DG MOVE",
     "location": "Seville",
-    "url": "https://urban-mobility-observatory.transport.ec.europa.eu/news-events/news/re-live-urban-mobility-days-2023-2023-10-18_en"
+    "url": "https://urban-mobility-observatory.transport.ec.europa.eu/news-events/news/re-live-urban-mobility-days-2023-2023-10-18_en",
+    "end_date": "2023-10-06"
   },
   {
     "date": "2023-09-13",
