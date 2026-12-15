@@ -1,5 +1,11 @@
 const POSTS_INDEX = [
   {
+    "title": "A financing strategy for Spain’s transport system – Part I",
+    "slug": "a-financing-strategy-for-spains-transport-system-part-i",
+    "date": "2026-12-14",
+    "url": "https://writing.alberto-gonzalez.eu/p/a-financing-strategy-for-spains-transport"
+  },
+  {
     "title": "A system under presure",
     "slug": "a-few-years-ago-one-of-my-daughters-broke-her-arm",
     "date": "2026-11-04",
