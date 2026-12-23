@@ -1,5 +1,11 @@
 const POSTS_INDEX = [
   {
+    "title": "Four actions to scale up investment in the transport sector",
+    "slug": "four-actions-to-scale-up-investment-in-the-transport-sector",
+    "date": "2026-12-23",
+    "url": "https://writing.alberto-gonzalez.eu/p/four-actions-to-scale-up-investment"
+  },
+  {
     "title": "A financing strategy for Spain’s transport system – Part I",
     "slug": "a-financing-strategy-for-spains-transport-system-part-i",
     "date": "2026-12-14",
